@@ -1,0 +1,40 @@
+Position,Parameter,Value,Unit
+FR,Specification,SAE9254,
+FR,Tensile strength,1950-2050,(Mpa)
+FR,Hardness,52-56,(HRC)
+FR,End Shape,Side load coil,(Bottom-Upper)
+FR,Coil Direction,Right hand,
+FR,Spring rate,28,(N/mm)
+FR,Free height,327.7,(mm)
+FR,L rebound,283,(mm)
+FR,Design height,181,(mm)
+FR,Design load,4000,(N)
+FR,L choc,107,(mm)
+FR,Piecing point,0/-2.5/0/-33.9,(Ux/Uy/Lx/Ly)
+FR,Wire Dia.,13.1,(Uncoated)
+FR,Upper inner dia.,82,
+FR,Lower inner dia.,101.5,
+FR,Total turns,4.5,
+FR,Min. Load @F/REB,1340,(N)
+FR,Max. Stress @F/BMP,1114,(Mpa)
+FR,Manufacturing,Hot forming,
+FR,Coating,PAINTED E3 VCS 5751.7 [3],
+RR,Specification,SAE9254,
+RR,Tensile strength,1950 - 2050,(Mpa)
+RR,Hardness,550 - 615,(Hv)
+RR,End Shape,Both pig tail,(Bottom-Upper)
+RR,Coil Direction,Right hand,
+RR,Spring rate,44,(N/mm)
+RR,Free height,300,(mm)
+RR,L rebound,298,(mm)
+RR,L load,5151,(N)
+RR,L design,229,(mm)
+RR,L choc,150,(mm)
+RR,Wire Dia.,13.4,
+RR,Upper inner dia.,56.5,
+RR,Lower inner dia.,56.5,
+RR,Total turns,6.78,
+RR,Min. Load @F/REB,2102,(N)
+RR,Max. Stress @F/BMP,1131,(Mpa)
+RR,Manufacturing,Hot forming,
+RR,Coating,PAINTED E3 VCS 5751.7 [3],

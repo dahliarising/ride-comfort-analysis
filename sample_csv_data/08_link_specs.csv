@@ -1,0 +1,33 @@
+Position,Parameter,Value,Unit
+FR,Rod dia.,Ø10,
+FR,Torque,"Oscillation friction 0.1 - 2.5 Nm
+Oscillation breakaway <= 4 Nm
+Rotating friction 0.1 - 2.5 Nm
+Rotating breakaway <= 4 Nm",(Nm)
+FR,Oscillation angle,"One dir. 30° min.
+(Both dir. 60° min.)",
+FR,Rod length,249.54,(mm)
+FR,Ball dia.,Ø19.05 0/-0.05,
+FR,Ball stud length,53.55 MAX <-- 52.5 MAX,
+FR,stud top ~ flange length,28.3 MAX <-- 26.5 +/-0.5,(mm)
+FR,Ball ~ flange length,25 +/-0.5,(mm)
+FR,Thread size,M12 x 1.75,
+FR,Thread length,(25.3),(mm)
+FR,HEX size,ISO 10664-40 <-- 5 +0.23/+0.02,(mm)
+FR,HEX depth,3.5 MIN <-- 4.5 +1/0,(mm)
+RR,Torque,"0.8~5.0 Nm/°
+1.4~4.6 Nm/°
+2500~9000 N/mm",(Nm)
+RR,Oscillation angle,Both dir. 56° min.,
+RR,Rod dia.,10,
+RR,Rod length,151,(mm)
+RR,Ball dia.,Ø19 +/-Ø0.5,
+RR,Ball stud length,31 0/-3.5,
+RR,Cap ~ ball length,-,(mm)
+RR,Ball ~ flange length,25,(mm)
+RR,Thread size,M12 x 1.75,
+RR,Thread length,27.5 +3.5/0,(mm)
+RR,HEX size,-,(mm)
+RR,HEX depth,3.5 +1/0,(mm)
+RR,Inner pipe length,36 0/-0.3,
+RR,Inner pipe inner dia.,Ø10.2 +0.2/0,

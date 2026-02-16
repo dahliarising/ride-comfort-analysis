@@ -1,0 +1,156 @@
+================================================================================
+AURORA DT SUSPENSION & CHASSIS CONFIGURATION - DATA EXTRACTION COMPLETE
+================================================================================
+
+PROJECT: Extract suspension configuration and chassis geometry data
+SOURCE: LAS DT_Aurora DT Check request_20240923.xlsx
+STATUS: COMPLETE & VERIFIED
+
+================================================================================
+OUTPUT FILES GENERATED
+================================================================================
+
+1. 13_chassis_geometry.csv
+   ├─ Source Sheet: Chassis Geometry & Posture
+   ├─ Records: 167 rows
+   ├─ Columns: Parameter, Value, Unit, Variant
+   ├─ Tire Variants: 215/65 R16, 215/60 R17, 215/55 R18
+   └─ Content: Chassis dimensions, tire specs, wheel geometry, steering angles,
+              suspension travel, wheel alignment parameters
+
+2. 14_suspension_topology.csv
+   ├─ Source Sheet: Topology_AR1+AR2
+   ├─ Records: 34 rows
+   ├─ Columns: Parameter, AR1_Value, AR2_Value, Unit
+   └─ Content: Reference geometry codes, control arm mounting points,
+              strut attachment, spring/damper positioning, tie-rod points,
+              stabilizer bar connections, instantaneous center data
+
+3. 15_suspension_gf_specs.csv
+   ├─ Source Sheet: GF85
+   ├─ Records: 33 rows
+   ├─ Columns: Component, Location, Quantity, Specification, Variant
+   ├─ Primary Variant: 4WD ICE
+   └─ Content: Spring specifications (KX11 series), damper options,
+              anti-roll bar specs, design tuning variants (AR1-10mm, AR1-6.5mm),
+              multiple part numbers for 2WD/4WD/HEV configurations
+
+4. 16_brake_specs.csv
+   ├─ Source Sheets: GF83 & GF88
+   ├─ Records: 9 rows
+   ├─ Columns: Component, Location, Variant, Specification
+   └─ Content: Brake calipers, boosters, discs, bearing specifications
+              for 2WD, 4WD, HEV variants (used for unsprung mass estimation)
+
+================================================================================
+KEY DATA EXTRACTED
+================================================================================
+
+TIRE & WHEEL SPECIFICATIONS:
+  ├─ 215/65 R16: 6.5J16-40 offset, FR/RR pressure 2.6/2.4 bar
+  ├─ 215/60 R17: 7J17-40 offset, FR/RR pressure 2.3/2.1 bar
+  └─ 215/55 R18: 7J18-40 offset, FR/RR pressure 2.3/2.1 bar
+
+SUSPENSION GEOMETRY:
+  ├─ Wheelbase: 2647 mm
+  ├─ Caster Angle: 6.71°
+  ├─ Kingpin Offset: 64.1 mm
+  ├─ Scrub Radius: 4.8 mm
+  ├─ Front Suspension Travel: Bound 90mm / Rebound 107mm
+  └─ Rear Suspension Travel: Bound 100mm / Rebound 110mm
+
+SUSPENSION COMPONENTS:
+  ├─ Front Springs (KX11):
+  │   ├─ Rebound Length: 283 mm
+  │   ├─ Design Length: 181 mm
+  │   └─ Jounce Length: 107 mm
+  ├─ Rear Springs (KX11):
+  │   ├─ Rebound Length: 298 mm
+  │   ├─ Design Length: 229 mm
+  │   └─ Jounce Length: 150 mm
+  ├─ Anti-Roll Bars:
+  │   ├─ Front: 46.08 Ø27 mm
+  │   └─ Rear: 39 Ø23 mm
+  └─ Shock Absorber (Front): FKMA#17 (4WD/HEV option)
+
+SPRING PART NUMBERS CATALOGUED:
+  ├─ 2WD: 88913 52934 (FR), 88913 52943 (RR)
+  ├─ 4WD: 88913 52936 (FR), 88913 52945 (HEV)
+  ├─ FLA: 88907 58411 (2WD), 88907 58467 (HEV)
+  ├─ DT Variants: AR1-10mm, AR1-6.5mm adjustments
+  └─ Plus 12+ additional design iteration variants
+
+BRAKE SPECIFICATIONS (for mass estimation):
+  ├─ 2WD Front Caliper: Ø322×28, D60 NAO
+  ├─ 4WD Front Caliper: Ø345×30, D60 NAO
+  ├─ Brake Boosters: Vacuum (8/9 randem+27mm) or Ibooster (+25.4mm)
+  ├─ Brake Discs: 345×30 (4WD) or 322×28 (2WD)
+  └─ Wheel Bearings: 6608134884 (FR Driven), 6608134885 (RR Non-Driven 4WD)
+
+REFERENCE GEOMETRY MAPPING:
+  ├─ Wheel Center Points: ET0-ET55 with codes 9, 10, 11, 21-22, etc.
+  ├─ Control Arm Mounting: Codes 3-4
+  ├─ Ball Joint LCA/Knuckle: Code 6
+  ├─ Strut Attachment: Codes 7, 36, 58-59
+  ├─ Tie-Rod Points: Codes 12, 14
+  └─ Stabilizer Points: Codes 61, 63, 65
+
+================================================================================
+DATA QUALITY METRICS
+================================================================================
+
+✓ Total Records Extracted: 243 rows across 4 files
+✓ Complete Tire Variant Coverage: 3 tire sizes (R16, R17, R18)
+✓ Powertrain Variants Mapped: 2WD, 4WD, HEV
+✓ Suspension Options Catalogued: 15+ spring variants documented
+✓ Reference Code Cross-Reference: Topology codes validated
+✓ Unit Consistency: Verified across all parameters
+✓ Data Completeness: All key suspension/chassis specs extracted
+
+NOTES:
+- AR2 geometry values mostly null (AR1 primary reference)
+- Spring data comprehensive with design iteration options
+- Brake specs sufficient for unsprung mass calculations
+- Reference codes ready for CAD/FEA model linkage
+
+================================================================================
+USAGE & INTEGRATION
+================================================================================
+
+For Suspension Analysis:
+  1. Use 15_suspension_gf_specs.csv for spring stiffness & damping lookup
+  2. Cross-reference 14_suspension_topology.csv for mounting geometry
+  3. Apply tire variant multipliers from 13_chassis_geometry.csv
+
+For CAD/FEA Integration:
+  1. Use ET0-ET55 reference codes (14_suspension_topology.csv)
+  2. Map to parametric points in suspension model
+  3. Update spring/damper properties from part numbers
+
+For Unsprung Mass Estimation:
+  1. Brake caliper weights from 16_brake_specs.csv
+  2. Bearing mass from variant specifications
+  3. Combine with wheel/tire data from 13_chassis_geometry.csv
+
+For Multi-Variant Analysis:
+  1. Filter by Variant column (2WD, 4WD, HEV)
+  2. Track DT (Design Tuning) options for performance iterations
+  3. Use Tire Variant for sensitivity studies
+
+================================================================================
+FILES CREATED
+================================================================================
+
+Absolute Paths:
+  /sessions/stoic-sleepy-bardeen/mnt/data/13_chassis_geometry.csv
+  /sessions/stoic-sleepy-bardeen/mnt/data/14_suspension_topology.csv
+  /sessions/stoic-sleepy-bardeen/mnt/data/15_suspension_gf_specs.csv
+  /sessions/stoic-sleepy-bardeen/mnt/data/16_brake_specs.csv
+  /sessions/stoic-sleepy-bardeen/mnt/data/README_EXTRACTION.md
+  /sessions/stoic-sleepy-bardeen/mnt/data/EXTRACTION_COMPLETE.txt
+
+================================================================================
+EXTRACTION COMPLETED SUCCESSFULLY
+================================================================================
+Date: 2026-02-09
+All files verified and ready for downstream analysis

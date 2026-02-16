@@ -1,0 +1,28 @@
+Point_Name,Description,X_mm,Y_mm,Z_mm,Tire_Size,Position
+B,T/V Link Rear Pivot Center,2015.0,-390.5,368.0,Standard,FR
+A,T/V Link Front Pivot Center,1731.2,-388.0,361.0,Standard,FR
+E,T/V Link Ball Joint Center,1700.4,-766.0,334.5,Standard,FR
+F,Strut Upper Mount,1768.16,-594.33,1027.83,Standard,FR
+T,Intersection point btw Spindle axis & Strut axis,1706.54,-659.5,445.47,Standard,FR
+Tc,Strut End Cap Center on Strut Piston Rod Axis,1753.46,-609.89,888.87,Standard,FR
+L,Tie Rod Inner Pivot Center (Φ29),1908.0,-370.0,423.5,Standard,FR
+H,Tie Rod Outer Pivot Center (Φ22),1864.5,-732.518,411.4,Standard,FR
+K,FR Wheel Center,1713.3,-799.8,447.1,Standard,FR
+K',FR Spindle Inner,1713.3194,-789.8,446.969,Standard,FR
+R (P),FR Stab Link Upper Pivot Center (to Strut),1783.99,-591.1,710.3,Standard,FR
+N,FR Stab Link Lower Pivot Center (to Stab bar),1786.51,-580.0,461.02,Standard,FR
+M,FR Stab bar Subframe Pivot Center,2043.0,-300.2,420.0,Standard,FR
+P,FR Subframe Body Mounting RR Pivot Center,1783.99,-591.1,710.3,Standard,FR
+Qinf,FR Subframe Body Mounting FRPivot Lonwer Center,,,,Standard,FR
+Qsup,FR Subframe Body Mounting FR Pivot Upper Center,1780.0,-477.5,557.63,Standard,FR
+B,RR Lower Link Member Pivot Center (Spring Link Inner),4691.52,-149.52,360.3,Standard,RR
+Er,RR Lower Link Knuckle Pivot Center (Spring Link Outer),4628.01,-725.29,367.5,Standard,RR
+A,FR Lower Link Body Pivot Center (Tie Blade Body Point),4003.14,-626.78,483.2,Standard,RR
+Ev,FR Lower Link Knuckle Pivot Center (Tie Blade Knuckle Point),4399.69,-646.03,420.15,Standard,RR
+C,RR Upper Link Member Pivot Center (Camber Link Inner),4426.0,-385.5,517.6,Standard,RR
+F,RR Upper Link Knuckle Pivot Center (Camber Link Outer),4442.97,-689.45,559.37,Standard,RR
+C-100,RR Upper Link Member Pivot Center (Camber Link Inner),4525.84,-379.92,517.6,Standard,RR
+C+100,FR Upper Link Member Pivot Center (Camber Link Inner),4326.16,-391.07,517.6,Standard,RR
+L,Track Rod Inner Pivot Center,4426.0,-395.02,334.5,Standard,RR
+H,Track Rod Outer Pivot Center,4446.58,-685.22,318.0,Standard,RR
+K,RR Wheel Center,4533.0,-799.2,428.1,Standard,RR

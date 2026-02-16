@@ -1,0 +1,6 @@
+Vehicle,Tire_Size,Ground_Level,Front_Wheel_Center_X,Front_Wheel_Center_Y,Front_Wheel_Center_Z,Front_Height_H1,Front_Radius_R1,Rear_Wheel_Center_X,Rear_Wheel_Center_Y,Rear_Wheel_Center_Z,Rear_Height_H2
+ICE,235 55 R18,Curb 0,1713.3,,436.4,95.9,,4533.3,,415.1,70.2
+ICE,235 50 R19,Curb 0,1713.3,-799.8,447.1,99.0,,4533.3,-799.2,428.1,77.0
+ICE,245 45 R20,Curb 0,1713.3,,437.1,90.6,,4533.3,,416.6,66.0
+HEV,235 55 R18,Curb 0,1713.3,,436.6,97.4,,4533.3,,416.1,72.3
+HEV,245 45 R20,Curb 0,1713.3,,436.6,97.6,,4533.3,,416.1,72.5

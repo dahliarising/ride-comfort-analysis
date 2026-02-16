@@ -1,0 +1,121 @@
+suspension_type: multilink_4arm
+source: CSV import from Technical Definition
+hardpoints:
+  trailing_arm_front_inner:
+  - 4691.52
+  - -149.52
+  - 360.3
+  trailing_arm_outer:
+  - 4628.01
+  - -725.29
+  - 367.5
+  lower_front_arm_inner:
+  - 4003.14
+  - -626.78
+  - 483.2
+  lower_front_arm_outer:
+  - 4399.69
+  - -646.03
+  - 420.15
+  upper_arm_inner:
+  - 4426.0
+  - -385.5
+  - 517.6
+  upper_arm_outer:
+  - 4442.97
+  - -689.45
+  - 559.37
+  lower_rear_arm_inner:
+  - 4426.0
+  - -395.02
+  - 334.5
+  lower_rear_arm_outer:
+  - 4446.58
+  - -685.22
+  - 318.0
+  wheel_center:
+  - 4533.0
+  - -799.2
+  - 428.1
+  spring_lower:
+  - 4659.77
+  - -437.4
+  - 413.9
+  spring_upper:
+  - 4659.77
+  - -437.4
+  - 713.9
+  damper_lower:
+  - 4659.77
+  - -437.4
+  - 413.9
+  damper_upper:
+  - 4659.77
+  - -437.4
+  - 713.9
+  contact_patch:
+  - 4533.0
+  - -799.2
+  - 0.0
+tire:
+  radius_mm: 335.9
+  stiffness_N_per_mm: 5247.5
+spring:
+  rate_N_per_mm: 44.0
+  free_height_mm: 300.0
+  design_height_mm: 229.0
+  design_load_N: 5151.0
+damper:
+  compression_Ns_per_mm: 1.55
+  rebound_Ns_per_mm: 3.873
+  body_length_mm: 403.1
+  fv_curve_reb:
+  - - 0.05
+    - 195.0
+  - - 0.1
+    - 539.0
+  - - 0.3
+    - 1162.0
+  - - 0.6
+    - 1576.0
+  - - 1.0
+    - 2044.0
+  - - 1.2
+    - 2282.0
+  - - 1.5
+    - 2662.0
+  fv_curve_comp:
+  - - 0.05
+    - 152.0
+  - - 0.1
+    - 230.0
+  - - 0.3
+    - 465.0
+  - - 0.6
+    - 793.0
+  - - 1.0
+    - 1036.0
+  - - 1.2
+    - 1152.0
+  - - 1.5
+    - 1332.0
+stabilizer:
+  rate_N_per_mm: 34.5
+  rod_dia_mm: 22.0
+bushings:
+  trailing_arm:
+    k_axial: 117.5
+    k_radial_y: 17185.1
+    k_radial_z: 587.3
+  upper_arm:
+    k_axial: 265.4
+    k_radial_y: 51191.0
+    k_radial_z: 1327.0
+  lower_front_arm:
+    k_axial: 291.4
+    k_radial_y: 697.7
+    k_radial_z: 115.1
+  lower_rear_arm:
+    k_axial: 137.8
+    k_radial_y: 22458.7
+    k_radial_z: 689.2

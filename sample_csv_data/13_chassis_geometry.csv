@@ -1,0 +1,170 @@
+Parameter,Value,Unit,Variant
+Nissan reference Files,54000 4EA0A /  55000 4EA0A /  55000 4EA1A,,215/65 R16
+Renault Vehicle / Plant,HFE Europe [Palencia],,215/65 R16
+Geely Vehicle / Plant,P32S / Europe [NMUK - Sunderland],,215/65 R16
+Geely Platform / Chassis,P32S,,215/65 R16
+Transmission,2WD EUR / HT SUSP,tire size,215/65 R16
+Tire,215/65 R16,tire size,215/65 R16
+Tire,215/60 R17,tire size,215/60 R17
+Tire,215/55 R18,tire size,215/55 R18
+Size,6.5J16 - 40,wheel,215/65 R16
+Size,7J17 - 40,wheel,215/60 R17
+Size,7J18-40,wheel,215/55 R18
+Offset,40,,215/65 R16
+Offset,40,,215/60 R17
+Offset,40,,215/55 R18
+FR Tire Pressure (bar),2.6,,215/65 R16
+FR Tire Pressure (bar),2.3,,215/60 R17
+FR Tire Pressure (bar),2.3,,215/55 R18
+FR RSC in Free (mm),343.19,,215/65 R16
+FR RSC in Free (mm),345.155,,215/60 R17
+FR RSC in Free (mm),347.12,,215/55 R18
+FR Tire stiffness (mm/kg),-0.019822695035460993,,215/65 R16
+FR Tire stiffness (mm/kg),-0.02144411533579157,,215/60 R17
+FR Tire stiffness (mm/kg),-0.0180084452443583,,215/55 R18
+RR Tire Pressure (Bar),2.4,,215/65 R16
+RR Tire Pressure (Bar),2.1,,215/60 R17
+RR Tire Pressure (Bar),2.1,,215/55 R18
+RR RSC in Free (mm),343.19,,215/65 R16
+RR RSC in Free (mm),345.155,,215/60 R17
+RR RSC in Free (mm),347.12,,215/55 R18
+RR Tire stiffness (mm/kg),-0.021218081435472737,,215/65 R16
+RR Tire stiffness (mm/kg),-0.02313184663536776,,215/60 R17
+RR Tire stiffness (mm/kg),-0.019425776583034647,,215/55 R18
+Tire radius @MVODM(FR),324.913475177305,,215/65 R16
+Tire radius @MVODM(FR),325.3835256604001,,215/60 R17
+Tire radius @MVODM(FR),330.51621348470167,,215/55 R18
+Tire radius @MVODM(RR),330.9047308488613,,215/65 R16
+Tire radius @MVODM(RR),331.7616607981221,,215/60 R17
+Tire radius @MVODM(RR),335.87247535842295,,215/55 R18
+Tire radius @MVODM+2(FR),323.29345905769713,,215/65 R16
+Tire radius @MVODM+2(FR),323.6309984458834,,215/60 R17
+Tire radius @MVODM+2(FR),329.0444675120806,,215/55 R18
+Tire radius @MVODM+2(RR),327.86471704728206,,215/65 R16
+Tire radius @MVODM+2(RR),328.44745290230503,,215/60 R17
+Tire radius @MVODM+2(RR),333.0892534588175,,215/55 R18
+FR Axle / RR Axle OCO,8201460012,,215/65 R16
+FR Axle / RR Axle Topology,8201460012,,215/65 R16
+FR UnderBody Compo,C*472 376,,215/65 R16
+RR Axle Topology,C*463921,,215/65 R16
+RR UnderBody Compo,8201460020,,215/65 R16
+FR Y-cordinate of wheel mounting surface,779,,215/65 R16
+FR Y-cordinate of wheel mounting surface,779,,215/60 R17
+FR Y-cordinate of wheel mounting surface,779,,215/55 R18
+FR tread @ wheel mouting face,1638,,215/65 R16
+FR tread @ wheel mouting face,1638,,215/60 R17
+FR tread @ wheel mouting face,1638,,215/55 R18
+FR tread @K [wheel center],1558,,215/65 R16
+FR tread @K [wheel center],1558,,215/60 R17
+FR tread @K [wheel center],1558,,215/55 R18
+RR Y-cordinate of wheel mounting surface,771.2,,215/65 R16
+RR Y-cordinate of wheel mounting surface,771.2,,215/60 R17
+RR Y-cordinate of wheel mounting surface,771.2,,215/55 R18
+RR tread @ wheel mouting face,1622.4,,215/65 R16
+RR tread @ wheel mouting face,1622.4,,215/60 R17
+RR tread @ wheel mouting face,1622.4,,215/55 R18
+RR tread @K [wheel center],1542.4,,215/65 R16
+RR tread @K [wheel center],1542.4,,215/60 R17
+RR tread @K [wheel center],1542.4,,215/55 R18
+FR Y-cordinate of K,779,,215/65 R16
+FR Y-cordinate of K,779,,215/60 R17
+FR Y-cordinate of K,779,,215/55 R18
+FR Y-cordinate of wheel mounting surface,1638,,215/65 R16
+FR Y-cordinate of wheel mounting surface,1638,,215/60 R17
+FR Y-cordinate of wheel mounting surface,1638,,215/55 R18
+FR tread @K [wheel center],1558,,215/65 R16
+FR tread @K [wheel center],1558,,215/60 R17
+FR tread @K [wheel center],1558,,215/55 R18
+RR Y-cordinate of K,771.2,,215/65 R16
+RR Y-cordinate of K,771.2,,215/60 R17
+RR Y-cordinate of K,771.2,,215/55 R18
+RR Y-cordinate of wheel mounting surface,1622.4,,215/65 R16
+RR Y-cordinate of wheel mounting surface,1622.4,,215/60 R17
+RR Y-cordinate of wheel mounting surface,1622.4,,215/55 R18
+RR tread @K [wheel center],1542.4,,215/65 R16
+RR tread @K [wheel center],1542.4,,215/60 R17
+RR tread @K [wheel center],1542.4,,215/55 R18
+Wheel Base (mm),2647,,215/65 R16
+Wheel Base (mm),2647,,215/60 R17
+Wheel Base (mm),2647,,215/55 R18
+overhang (mm),2647,,215/65 R16
+overhang (mm),2647,,215/60 R17
+overhang (mm),2647,,215/55 R18
+Vehicle height (mm),2647,,215/65 R16
+Vehicle height (mm),2647,,215/60 R17
+Vehicle height (mm),2647,,215/55 R18
+H1,217.60956225007865,,215/65 R16
+H1,217.94710163826488,,215/60 R17
+H1,223.3605707044621,,215/55 R18
+Zk1,105.68389680761851,,215/65 R16
+Zk1,105.68389680761851,,215/60 R17
+Zk1,105.68389680761851,,215/55 R18
+H2,248.46354047330243,,215/65 R16
+H2,249.04627632832546,,215/60 R17
+H2,253.6880768848379,,215/55 R18
+Zk2,79.4011765739796,,215/65 R16
+Zk2,79.4011765739796,,215/60 R17
+Zk2,79.4011765739796,,215/55 R18
++/-0.1,0.17,,215/65 R16
++/-0.1,0.17,,215/60 R17
++/-0.1,0.17,,215/55 R18
++/-0.65,-0.5,,215/65 R16
++/-0.65,-0.5,,215/60 R17
++/-0.65,-0.5,,215/55 R18
++/-0.1,0.4166666666666667,,215/65 R16
++/-0.1,0.4166666666666667,,215/60 R17
++/-0.1,0.4166666666666667,,215/55 R18
++/-0.65,-1.5,,215/65 R16
++/-0.65,-1.5,,215/60 R17
++/-0.65,-1.5,,215/55 R18
++/-0.1,0.17,,215/65 R16
++/-0.1,0.17,,215/60 R17
++/-0.1,0.17,,215/55 R18
++/-0.65,-0.5,,215/65 R16
++/-0.65,-0.5,,215/60 R17
++/-0.65,-0.5,,215/55 R18
++/-0.1,0.4166666666666667,,215/65 R16
++/-0.1,0.4166666666666667,,215/60 R17
++/-0.1,0.4166666666666667,,215/55 R18
++/-0.65,-1.5,,215/65 R16
++/-0.65,-1.5,,215/60 R17
++/-0.65,-1.5,,215/55 R18
+Rack stroke,78,,215/65 R16
+Rack stroke,78,,215/60 R17
+Rack stroke,78,,215/55 R18
+Turning radius,5.3,,215/65 R16
+Turning radius,5.3,,215/60 R17
+Turning radius,5.3,,215/55 R18
+Innerwheel max. turning angle,38.4,,215/65 R16
+Innerwheel max. turning angle,38.4,,215/60 R17
+Innerwheel max. turning angle,38.4,,215/55 R18
+Outer wheel max. turning angle,32.28,,215/65 R16
+Outer wheel max. turning angle,32.28,,215/60 R17
+Outer wheel max. turning angle,32.28,,215/55 R18
+Ackerman Angle,61,,215/65 R16
+Ackerman Angle,61,,215/60 R17
+Ackerman Angle,61,,215/55 R18
+Front BOUND,90,,215/65 R16
+Front BOUND,90,,215/60 R17
+Front BOUND,90,,215/55 R18
+Front REBOUND,107,,215/65 R16
+Front REBOUND,107,,215/60 R17
+Front REBOUND,107,,215/55 R18
+Rear BOUND,100,,215/65 R16
+Rear BOUND,100,,215/60 R17
+Rear BOUND,100,,215/55 R18
+Rear REBOUND,110,,215/65 R16
+Rear REBOUND,110,,215/60 R17
+Rear REBOUND,110,,215/55 R18
+Caster angle - CAR Line,6.71,,215/65 R16
+Caster angle - CAR Line,6.71,,215/60 R17
+Caster angle - CAR Line,6.71,,215/55 R18
+"Caster Trail
+(AGAINST THE GROUND SURF.)","2WD: 33.2
+4WD: 31.7",,215/60 R17
+Kingpin Offset,64.1,,215/65 R16
+Kingpin Offset,64.1,,215/60 R17
+Kingpin Offset,64.1,,215/55 R18
+Scrub rudius,4.8,,215/65 R16
+Scrub rudius,4.8,,215/60 R17
+Scrub rudius,4.8,,215/55 R18

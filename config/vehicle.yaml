@@ -1,0 +1,26 @@
+simulation:
+  default_dt_s: 0.001
+  default_duration_s: 10
+  default_road_class: B
+  default_velocity_kmh: 80
+vehicle:
+  Ixx_roll_kg_m2: 600
+  Iyy_pitch_kg_m2: 2800
+  cg_height_mm: 550
+  cg_to_front_axle_mm: 1111.7
+  cg_to_rear_axle_mm: 1535.3
+  front_axle_load_pct: 58
+  front_sprung_mass_kg: 700.0
+  front_tire_stiffness_N_per_mm: 5660.5
+  front_track_mm: 1558.0
+  front_unsprung_mass_per_wheel_kg: 42.0
+  k_arb_f_Nm_per_rad: 111852.93312000002
+  k_arb_r_Nm_per_rad: 82075.42271999999
+  passenger_mass_kg: 75.0
+  rear_sprung_mass_kg: 700.0
+  rear_tire_stiffness_N_per_mm: 5247.5
+  rear_track_mm: 1542.4
+  rear_unsprung_mass_per_wheel_kg: 45.0
+  suspension_weight_data_kg: 30.19
+  total_mass_kg: 1649.0
+  wheelbase_mm: 2647.0

@@ -1,0 +1,36 @@
+Position,Parameter,Value,Unit
+FR,Part No.,6608095864,
+FR,Part No.,-,
+FR,Material,SUP9,
+FR,Tensile strength,1500,(Mpa)
+FR,Hardness,TBD,(HRC)
+FR,Rod dia.,27,
+FR,Spring rate,46.08,(N/mm)
+FR,Eye span,1110,(mm)
+FR,Arm length,"x-dir 81.1 +/-6
+z-dir 256.5 +/-3",(mm)
+FR,Clamp span,600.4 +/-1,(mm)
+FR,Clamp mtg hole span,81 +/-0.5,(mm)
+FR,Type,Bonding,
+FR,Inner dia.,25.8,
+FR,Hardness,55 +/-3,(HS)
+FR,Cycle,"B10 100,000 cycle",
+FR,Stroke,+/-40.3,(mm)
+FR,,Blue,(Left side)
+RR,Part No.,8891084287,
+RR,Material,SUP9,
+RR,Tensile strength,1500,(Mpa)
+RR,Hardness,42-46,(HRC)
+RR,Rod dia.,22,
+RR,Spring rate,34.5,(N/mm)
+RR,Eye span,1210,(mm)
+RR,Arm length,"x-dir 121.73 +/-3
+z-dir 134.74 +/-6",(mm)
+RR,Clamp span,839 +/-1,(mm)
+RR,Clamp mtg hole span,84 +/-0.5,(mm)
+RR,Type,Bonding,
+RR,Inner dia.,22.3,
+RR,Hardness,55 +/-3,(HS)
+RR,Cycle,"B10 100,000 cycle",
+RR,Stroke,+/-35.0,(mm)
+RR,,Blue,(Left side)

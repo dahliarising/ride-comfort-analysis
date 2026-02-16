@@ -1,0 +1,10 @@
+Component,Location,Variant,Specification
+Caliper,Front (KOR),2WD,Ø322X28_D60 NAO
+Caliper,Front (KOR),4WD,Ø345X30_D60 NAO
+Caliper,Front (KOR),,Ø322X28_D60 NAO
+Booster,,2WD,Vacuum booster  8/9 randem+27mm
+Booster,,,Ibooster + 25.4mm
+Disc,FR,4WD,"345X30 (18"")"
+Disc,FR,2WD,"322X28 (17"")"
+Bearing,FR,4WD,6608134884(Driven)
+Bearing,FR,2WD,6608134884(Driven)

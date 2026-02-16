@@ -1,0 +1,43 @@
+Position,Bush_Type,Parameter,Value,Unit
+FR A-Point,Standard,Dimension,Outer pipe OD,
+FR A-Point,Standard,Assembly,Max. tightening force (kN),
+FR A-Point,Standard,Characteristic,UV dir.,
+FR A-Point,Standard,Fit,"in (Max., N)",
+FR A-Point,Standard,Material,Outer pipe,
+FR,9. FR BUSH,Surface area,-,(cm^2)
+FR,9. FR BUSH,Bonding area,161,(cm^2)
+FR,9. FR BUSH,Rubber volume,38.5,(cm^3)
+FR,9. FR BUSH,Outer tube dia,Ø45.7 +/-Ø0.1,(mm)
+FR,9. FR BUSH,Outer tube height,-,(mm)
+FR,9. FR BUSH,Inner tube dia,-,(mm)
+FR,9. FR BUSH,Inner tube height,71.6 +0/-0.2,(mm)
+FR,9. FR BUSH,Hole dia,14.2 +0.2/-0,(mm)
+FR,9. FR BUSH,Rubber weight,42,(g)
+FR,9. FR BUSH,Overall weight,388.5,(g)
+FR,9. FR BUSH,Z direction,1400 +/-15%,(N/mm)
+FR,9. FR BUSH,X&Y direction,17000 +/-15%,(N/mm)
+FR,9. FR BUSH,R Z direction,<6.5,(Nm/deg)
+FR,9. FR BUSH,R X&Y direction,<10,(Nm/deg)
+FR,9. FR BUSH,Z direction,<=2.9,
+FR,9. FR BUSH,X&Y direction,<=1.85,
+RR,9. FF BUSH,Surface area,-,(cm^2)
+RR,9. FF BUSH,Bonding area,150.5,(cm^2)
+RR,9. FF BUSH,Rubber volume,50.6,(cm^3)
+RR,9. FF BUSH,Outer tube dia,Ø72.2 +/-Ø0.1,(mm)
+RR,9. FF BUSH,Outer tube height,38.6 +/- 0.5,(mm)
+RR,9. FF BUSH,Inner tube dia,35 & 39 (elliptic),(mm)
+RR,9. FF BUSH,Inner tube height,60 +0/-0.2,(mm)
+RR,9. FF BUSH,Hole dia,Ø14.3 +Ø0.2/-0,(mm)
+RR,9. FF BUSH,Rubber weight,66,(g)
+RR,9. FF BUSH,Overall weight,261,(g)
+RR,9. FF BUSH,Z direction,120 +/-15%,(N/mm)
+RR,9. FF BUSH,X&Y direction,230 & 600 +/-15%,(N/mm)
+RR,9. FF BUSH,R Z direction,<1.5,(Nm/deg)
+RR,9. FF BUSH,R X&Y direction,<2.5 & 1,(Nm/deg)
+RR,9. FF BUSH,Z direction,<2,
+RR,9. FF BUSH,X&Y direction,<2,
+FR B-Point,Standard,Dimension,Outer pipe OD,
+FR B-Point,Standard,Assembly,Max. tightening force (kN),
+FR B-Point,Standard,Characteristic,Static,
+FR B-Point,Standard,Fit,"in (Max., kN)",
+FR B-Point,Standard,Material,Outer pipe,

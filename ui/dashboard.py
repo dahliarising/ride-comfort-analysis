@@ -33,6 +33,7 @@ from ui.project_manager import (
 )
 from ui.theory_page import render_theory_page
 from ui.custom_workspace import render_custom_workspace
+from ui.optimizer_tab import render_optimizer_tab
 
 # ══════════════════════════════════════════════
 # PAGE CONFIG & CSS
@@ -102,6 +103,11 @@ CUSTOM_CSS = """
     background: rgba(30,41,59,0.5);
     border: 1px solid rgba(99,102,241,0.12);
     border-radius: 10px; padding: 0.8rem 1rem; text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.metric-card:hover {
+    border-color: rgba(99,102,241,0.35) !important;
+    box-shadow: 0 4px 16px rgba(99,102,241,0.15);
 }
 .metric-card .value { font-size: 1.3rem; font-weight: 600; color: #e2e8f0; }
 .metric-card .label { font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -663,8 +669,10 @@ def main():
             if k in vcfg: vcfg[k] = v
 
     # Tabs
-    tabs = st.tabs(["Overview", "Vehicle & Parts", "Components", "K&C", "Compliance", "Ride", "Dynamics", "Event R&H", "Theory & Verification", "Custom Workspace"])
-    tab_ov, tab_veh, tab_comp, tab_kc, tab_compl, tab_ride, tab_dyn, tab_evt, tab_theory, tab_workspace = tabs
+    tabs = st.tabs(["📊 Overview", "🚗 Vehicle & Parts", "🔩 Components", "📐 K&C",
+                    "🗜 Compliance", "📈 Ride", "⚡ Dynamics", "🛞 Event R&H",
+                    "📚 Theory", "🤖 Optimizer", "🛠 Workspace"])
+    tab_ov, tab_veh, tab_comp, tab_kc, tab_compl, tab_ride, tab_dyn, tab_evt, tab_theory, tab_opt, tab_workspace = tabs
 
     # ── Vehicle & Parts ──
     with tab_veh:
@@ -829,6 +837,21 @@ def main():
                 front_hp_ov, rear_hp_ov, kaf, kar, total_mass_kg, front_unsprung_axle_kg, rear_unsprung_axle_kg,
                 progress_cb=lambda p, m: pb.progress(min(p, 1.0), text=m))
             st.session_state['results'] = results
+            # sidebar_params 저장 (Optimizer 탭에서 사용)
+            st.session_state['sidebar_params'] = {
+                'f_spring_rate': spring_f, 'r_spring_rate': spring_r,
+                'f_damp_comp': fc_c, 'f_damp_reb': fr_c,
+                'r_damp_comp': rc_c, 'r_damp_reb': rr_c,
+                'f_bush_lca_front':   bush_f.get('LCA Front',   800.0),
+                'f_bush_lca_rear':    bush_f.get('LCA Rear',    800.0),
+                'f_bush_strut_upper': bush_f.get('Strut Upper', 800.0),
+                'r_bush_trailing':    bush_r.get('Trailing',    800.0),
+                'r_bush_upper_arm':   bush_r.get('Upper',       800.0),
+                'r_bush_lower_front': bush_r.get('Lower Front', 800.0),
+                'r_bush_lower_rear':  bush_r.get('Lower Rear',  800.0),
+                'k_arb_f': k_arb_f, 'k_arb_r': k_arb_r,
+                'road_class': road_class, 'velocity_kmh': speed_kmh,
+            }
             pb.empty()
         except Exception as e:
             pb.empty()
@@ -855,23 +878,99 @@ def main():
     # ── Overview ──
     with tab_ov:
         gc = grade_color(s['total_score'])
+
+        # 한계 안내 배너
+        st.markdown("""
+        <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);
+                    border-radius:8px;padding:10px 16px;margin-bottom:16px;font-size:0.82rem;
+                    color:#fcd34d;display:flex;align-items:center;gap:10px">
+          <span style="font-size:1.1rem">⚠️</span>
+          <span>
+            <strong>계산 한계 안내:</strong> 이 결과는 7-DOF 선형 강성 모델 + 정적 K&C 기반입니다.
+            실차 대비 ±15-25% 오차 존재. 상세 한계는 <strong>📚 Theory</strong> 탭 하단을 참조하세요.
+          </span>
+        </div>
+        """, unsafe_allow_html=True)
+
         h1, h2, h3 = st.columns([1,1,1])
         with h1:
-            st.markdown(f'<div class="glass-card score-display"><div class="score-number" style="color:{gc};">{s["total_score"]}</div>'
-                f'<div class="score-label">out of 10</div>'
-                f'<div class="grade-badge" style="background:rgba(99,102,241,0.15);color:{gc};">{s["grade"]}</div></div>', unsafe_allow_html=True)
+            score_v = s['total_score']
+            bar_pct = int(score_v / 10 * 100)
+            st.markdown(f"""
+            <div class="glass-card score-display">
+              <div class="score-number" style="color:{gc};font-size:4rem">{score_v:.2f}</div>
+              <div class="score-label">Comfort Score / 10</div>
+              <div style="background:rgba(255,255,255,0.06);border-radius:6px;
+                          height:8px;margin:10px 0;overflow:hidden">
+                <div style="background:{gc};width:{bar_pct}%;height:100%;
+                            border-radius:6px;transition:width 0.5s"></div>
+              </div>
+              <div class="grade-badge" style="background:{gc}22;color:{gc};
+                           border:1px solid {gc}55;font-size:1rem;padding:4px 16px">
+                Grade {s["grade"]} — {iso.comfort_level}
+              </div>
+            </div>
+            """, unsafe_allow_html=True)
         with h2:
-            st.markdown(f'<div class="glass-card"><h3>Key Metrics</h3>'
-                f'<div class="metric-row"><div class="metric-card"><div class="value">{iso.rms:.4f}</div><div class="label">Wk RMS</div></div>'
-                f'<div class="metric-card"><div class="value">{iso.vdv:.3f}</div><div class="label">VDV</div></div></div>'
-                f'<div class="metric-row"><div class="metric-card"><div class="value">{iso.crest_factor:.2f}</div><div class="label">Crest</div></div>'
-                f'<div class="metric-card"><div class="value">{R["seat_factor"]["seat_factor"]:.3f}</div><div class="label">SEAT</div></div></div></div>', unsafe_allow_html=True)
+            def _metric_color(val, good_max, warn_max):
+                if val <= good_max: return '#10b981'
+                if val <= warn_max: return '#f59e0b'
+                return '#ef4444'
+            rms_c  = _metric_color(iso.rms, 0.25, 0.5)
+            vdv_c  = _metric_color(iso.vdv, 8.5, 17.0)
+            crest_c = _metric_color(iso.crest_factor, 6, 9)
+            seat_v = R.get('seat_factor', {}).get('seat_factor', 1.0)
+            seat_c = _metric_color(seat_v, 1.1, 1.3)
+            st.markdown(f"""
+            <div class="glass-card"><h3>ISO 2631 Metrics</h3>
+              <div class="metric-row">
+                <div class="metric-card">
+                  <div class="value" style="color:{rms_c}">{iso.rms:.4f}</div>
+                  <div class="label">Wk RMS [m/s²]</div>
+                  <div style="font-size:0.68rem;color:#64748b">≤0.25 good</div>
+                </div>
+                <div class="metric-card">
+                  <div class="value" style="color:{vdv_c}">{iso.vdv:.3f}</div>
+                  <div class="label">VDV [m/s^1.75]</div>
+                  <div style="font-size:0.68rem;color:#64748b">≤8.5 good</div>
+                </div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-card">
+                  <div class="value" style="color:{crest_c}">{iso.crest_factor:.2f}</div>
+                  <div class="label">Crest Factor</div>
+                  <div style="font-size:0.68rem;color:#64748b">≤6 good</div>
+                </div>
+                <div class="metric-card">
+                  <div class="value" style="color:{seat_c}">{seat_v:.3f}</div>
+                  <div class="label">SEAT Factor</div>
+                  <div style="font-size:0.68rem;color:#64748b">≤1.1 good</div>
+                </div>
+              </div>
+            </div>
+            """, unsafe_allow_html=True)
         with h3:
-            st.markdown(f'<div class="glass-card"><h3>Comfort: {iso.comfort_level}</h3>'
-                f'<h3 style="margin-top:0.8rem;">Natural Freq</h3>'
-                f'<p>Front: <b style="color:{COLORS["front"]};">{fn_f:.2f} Hz</b></p>'
-                f'<p>Rear: <b style="color:{COLORS["rear"]};">{fn_r:.2f} Hz</b></p>'
-                f'<p style="color:#64748b;font-size:0.75rem;">Target: 1.0~1.5 Hz</p></div>', unsafe_allow_html=True)
+            fn_target_ok_f = '✅' if 0.9 <= fn_f <= 1.6 else '⚠️'
+            fn_target_ok_r = '✅' if 0.9 <= fn_r <= 1.6 else '⚠️'
+            st.markdown(f"""
+            <div class="glass-card"><h3>System Dynamics</h3>
+              <div class="metric-row">
+                <div class="metric-card">
+                  <div class="value" style="color:{COLORS['front']}">{fn_f:.2f} Hz</div>
+                  <div class="label">Front fn {fn_target_ok_f}</div>
+                </div>
+                <div class="metric-card">
+                  <div class="value" style="color:{COLORS['rear']}">{fn_r:.2f} Hz</div>
+                  <div class="label">Rear fn {fn_target_ok_r}</div>
+                </div>
+              </div>
+              <div style="color:#64748b;font-size:0.72rem;margin-top:4px">
+                타겟: 1.0~1.5 Hz (승용차 기준)<br>
+                Front Rate: {feff['effective_wheel_rate_with_bush_N_per_mm']:.1f} N/mm &nbsp;|&nbsp;
+                Rear: {reff['effective_wheel_rate_with_bush_N_per_mm']:.1f} N/mm
+              </div>
+            </div>
+            """, unsafe_allow_html=True)
 
         o1, o2 = st.columns(2)
         with o1: st.plotly_chart(build_radar_plot(s['sub_scores']), use_container_width=True, key="orad")
@@ -960,6 +1059,11 @@ def main():
     # ── Theory & Verification ──
     with tab_theory:
         render_theory_page(R)
+
+    # ── ML Optimizer ──
+    with tab_opt:
+        _sp = st.session_state.get('sidebar_params', {})
+        render_optimizer_tab(R, _sp, config_dir=config_dir)
 
     with tab_workspace:
         render_custom_workspace(R)

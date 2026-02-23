@@ -311,17 +311,20 @@ class FullCarRideModel:
         zd_floor = result.zd_s + seat_x * result.thetad
         result.accel_floor_z = np.gradient(zd_floor, result.time_s)
 
-        # 서스펜션 변위 (vectorized)
-        result.susp_deflection = np.zeros((4, N))
-        for i in range(4):
-            z_s_corner = result.z_s + lp[i] * result.theta + lr[i] * result.phi
-            result.susp_deflection[i] = z_s_corner - result.z_u[i]
+        # 서스펜션 변위 (fully vectorized: 4×N in one shot)
+        lp_v = lp.reshape(4, 1)
+        lr_v = lr.reshape(4, 1)
+        z_s_corners = result.z_s + lp_v * result.theta + lr_v * result.phi
+        result.susp_deflection = z_s_corners - result.z_u
 
-        # 타이어 변위
-        result.tire_deflection = np.zeros((4, N))
-        for i in range(4):
-            road_i = np.interp(result.time_s, time, road_inputs[i])
-            result.tire_deflection[i] = result.z_u[i] - road_i
+        # 타이어 변위 (vectorized interp: build road matrix once)
+        if np.array_equal(result.time_s, time):
+            road_at_t = road_inputs
+        else:
+            road_at_t = np.vstack([
+                np.interp(result.time_s, time, road_inputs[i]) for i in range(4)
+            ])
+        result.tire_deflection = result.z_u - road_at_t
 
     @classmethod
     def from_config(cls, vehicle_yaml: str,

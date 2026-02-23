@@ -678,3 +678,100 @@ Road input → Tire force → Suspension force → Body response 순서로 진�
     <b>7.</b> 7-DOF Full Car Model → <b>8.</b> Time Integration → <b>9.</b> ISO 2631 (Wk, RMS, VDV) →
     <b>10.</b> SEAT Factor → <b>11.</b> Final Score</p>
     </div>""", unsafe_allow_html=True)
+
+    # ══════════════════════════════════════════════════════════════════
+    # 계산 한계 및 유의사항
+    # ══════════════════════════════════════════════════════════════════
+    st.markdown("---")
+    st.markdown("""
+    <h3 style="color:#fbbf24;margin-bottom:0.5rem">⚠️ 계산 한계 및 유의사항</h3>
+    <p style="color:#94a3b8;font-size:0.88rem;margin-bottom:1rem">
+    이 도구는 개념 설계 및 파라미터 트렌드 분석을 위한 엔지니어링 시뮬레이터입니다.
+    각 모델의 가정과 한계를 반드시 이해한 후 결과를 해석하세요.
+    </p>
+    """, unsafe_allow_html=True)
+
+    LIMITS = [
+        ("🔴 HIGH", "7-DOF 강체 스프렁 매스 가정",
+         "실차의 차체는 유연체(flexible body)입니다. 차체 굽힘/비틀림 모드(보통 25-60 Hz)를 무시하므로 "
+         "고주파 진동 특성이 과소평가됩니다. 실제 NVH 분석에는 FEM + MBS 연성 해석이 필요합니다.",
+         "오차 범위: 고주파(>20Hz) 영역 ±30-50%"),
+        ("🔴 HIGH", "선형 스프링·타이어 모델",
+         "스프링은 범프스탑 이전까지만 선형으로 가정합니다. 실제 서스펜션은 심한 범프 시 "
+         "진행 스프링 특성(progressive rate)이 강해지며, 타이어는 Pacejka 모델 등 "
+         "비선형 특성이 있습니다. 험로(Class D+) 결과는 신뢰도 낮음.",
+         "오차 범위: 극한 하중 시 ±40-60%"),
+        ("🟠 MED", "정적 K&C → 동적 캠버/토 무시",
+         "K&C 해석은 정적 휠 트래블 기준입니다. 실제 주행 중 차체 롤·피치에 의한 "
+         "동적 캠버 변화와 서스펜션 간 커플링은 모델에 미포함됩니다. "
+         "코너링 시 타이어 접지력 변화는 별도 해석이 필요합니다.",
+         "적용 범위: 수직 승차감 분석에 적합, 코너링 R&H에는 부적합"),
+        ("🟠 MED", "컴플라이언스 매트릭스 선형 소변위 가정",
+         "부시 컴플라이언스는 6×6 선형 매트릭스로 모델링합니다. 실제 고무 부시는 "
+         "비선형 하중-변위 특성(hardening), 주파수 의존성(dynamic stiffness ratio), "
+         "온도·내구 열화를 가집니다. 특히 고속(>100 km/h) 고주파 입력에서 부시의 "
+         "동강성(dynamic stiffness)이 정강성의 1.3-2.0× 수준으로 증가합니다.",
+         "오차 범위: 부시 기여 컴플라이언스 ±25-40%"),
+        ("🟠 MED", "단순화된 SEAT Factor",
+         "SEAT Factor는 시트 위치를 CG 앞 0.3m 고정 오프셋으로 추정합니다. "
+         "실제 SEAT Factor는 ISO 10326-1에 따라 시트 자체의 전달 특성(시트 서스펜션, "
+         "폼 특성)을 포함해야 하며, 시트 위치도 차량마다 다릅니다. "
+         "현재 모델은 SEAT ≈ 1에 가깝게 나오는 경향이 있습니다.",
+         "신뢰도: 트렌드 파악용, 절대값 신뢰 낮음"),
+        ("🟡 LOW", "ISO 8608 노면 — 등방성 랜덤 가정",
+         "노면은 PSD 기반 FFT 생성으로 통계적 랜덤 프로세스입니다. "
+         "실제 노면의 비등방성(캠버, 크라운, 이음매), 장파장 언듈레이션, "
+         "국부적 포트홀은 포함되지 않습니다. 매 실행마다 노면이 달라져 "
+         "RMS 결과가 ±5-10% 범위에서 변동합니다.",
+         "재현성: 동일 노면 재현을 위해 시드(seed) 고정 권장"),
+        ("🟡 LOW", "공기역학 무시",
+         "고속 주행 시 공력 리프트/다운포스에 의한 타이어 하중 변화가 무시됩니다. "
+         "100 km/h 이상에서는 공력 효과가 서스펜션 거동에 영향을 미칩니다.",
+         "적용 범위: 120 km/h 이하 중저속 분석에 적합"),
+        ("🟡 LOW", "1D 수직 입력만 고려",
+         "4개 휠의 수직 입력만 모델링합니다. 실제 도로에서는 측방·종방향 "
+         "노면 불규칙성도 승차감에 기여합니다. 브레이킹/가속 시 피치 동특성 "
+         "영향도 별도 분석이 필요합니다.",
+         "적용 범위: 정상 주행 수직 승차감에 한정"),
+        ("🟢 INFO", "모델 검증 상태",
+         "이 모델은 실차 측정 데이터로 검증되지 않았습니다. "
+         "결과를 실제 설계에 적용하기 전 반드시 실차 또는 Adams 등 "
+         "검증된 MBS 소프트웨어와 교차 검증을 수행하세요.",
+         "권장: 주요 의사결정 전 반드시 전문 소프트웨어 교차 검증"),
+    ]
+
+    severity_colors = {
+        '🔴 HIGH': ('#ef4444', 'rgba(239,68,68,0.08)', 'rgba(239,68,68,0.3)'),
+        '🟠 MED':  ('#f97316', 'rgba(249,115,22,0.08)', 'rgba(249,115,22,0.3)'),
+        '🟡 LOW':  ('#eab308', 'rgba(234,179,8,0.08)', 'rgba(234,179,8,0.3)'),
+        '🟢 INFO': ('#22c55e', 'rgba(34,197,94,0.08)', 'rgba(34,197,94,0.3)'),
+    }
+
+    for sev, title, body, note in LIMITS:
+        tc, bg, border = severity_colors.get(sev, ('#94a3b8', 'rgba(100,116,139,0.08)', 'rgba(100,116,139,0.3)'))
+        st.markdown(f"""
+        <div style="background:{bg};border:1px solid {border};border-left:4px solid {tc};
+                    border-radius:8px;padding:14px 18px;margin-bottom:10px">
+          <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px">
+            <span style="font-size:0.72rem;font-weight:700;color:{tc};
+                         border:1px solid {tc};border-radius:4px;padding:1px 7px;
+                         white-space:nowrap">{sev}</span>
+            <strong style="color:#e2e8f0;font-size:0.95rem">{title}</strong>
+          </div>
+          <p style="color:#94a3b8;font-size:0.84rem;margin:0 0 6px 0;line-height:1.5">{body}</p>
+          <p style="color:{tc};font-size:0.78rem;margin:0;font-style:italic">📌 {note}</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("""
+    <div style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);
+                border-radius:8px;padding:14px 18px;margin-top:8px;font-size:0.85rem;color:#94a3b8">
+      <strong style="color:#a5b4fc">📖 권장 사용 방법</strong><br><br>
+      ① <b>파라미터 감도 분석:</b> 어떤 부품이 승차감에 영향이 큰지 트렌드 파악<br>
+      ② <b>초기 설계 가이드:</b> 스프링 레이트, 고유진동수 목표값 설정<br>
+      ③ <b>비교 평가:</b> 동일 조건에서 사양 A vs B 상대 비교 (절대값보다 델타 신뢰)<br>
+      ④ <b>발표 자료:</b> 개념 설명 및 설계 근거 문서화<br><br>
+      <em>실차 인증 및 최종 설계에는 반드시 Adams/Car, SIMPACK 등 검증된 MBS 소프트웨어와<br>
+      실차 Road Load Data(RLD) 측정 결과를 병행 사용하세요.</em>
+    </div>
+    """, unsafe_allow_html=True)

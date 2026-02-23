@@ -26,3 +26,6 @@ projects/
 
 # Claude
 .claude/
+
+# Firebase debug
+firebase-debug.log
